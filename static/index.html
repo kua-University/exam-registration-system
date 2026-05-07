@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exam Registration Prototype</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Exam Registration Prototype</h1>
+        <p>Student and Officer demonstration interface</p>
+      </header>
+
+      <section id="loginCard" class="card">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <label>Username <input id="username" required /></label>
+          <label>Password <input id="password" type="password" required /></label>
+          <button type="submit">Sign In</button>
+        </form>
+        <p class="hint">Try: <code>student1/pass123</code> or <code>officer1/pass123</code></p>
+      </section>
+
+      <section id="appCard" class="card hidden">
+        <div class="row">
+          <h2>Dashboard</h2>
+          <button id="logoutBtn" class="secondary">Logout</button>
+        </div>
+        <p id="whoami"></p>
+        <div class="actions">
+          <button id="loadExamsBtn">Load Exams</button>
+          <button id="loadMyRegsBtn">My Registrations</button>
+          <button id="loadAuditBtn" class="hidden">Audit Logs</button>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <h3>Exams</h3>
+        <div id="exams"></div>
+
+        <h3>My Registrations</h3>
+        <div id="registrations"></div>
+
+        <h3 id="officerTitle" class="hidden">Officer Capacity Update</h3>
+        <form id="capacityForm" class="hidden">
+          <label>Exam ID <input id="capExamId" type="number" min="1" required /></label>
+          <label>New Capacity <input id="capacity" type="number" min="1" required /></label>
+          <button type="submit">Update Capacity</button>
+        </form>
+
+        <h3 id="auditTitle" class="hidden">Audit Logs</h3>
+        <div id="audit"></div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
